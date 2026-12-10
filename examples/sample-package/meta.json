@@ -1,0 +1,22 @@
+{
+  "$schema": "content-publisher/package@1",
+  "name": "제주 브이로그 EP.3",
+  "title": "제주도 3박 4일 여행 브이로그 | 성산일출봉 · 우도 · 비자림",
+  "description": "이번 영상에서는 제주도 동쪽 해안을 따라 여행했습니다. 성산일출봉에서 해돋이를 보고, 우도에서 땅콩 아이스크림을 먹었어요!\n마지막 날에는 비자림을 산책하며 여행을 마무리했습니다.\n\n00:00 인트로\n01:12 성산일출봉\n04:30 우도\n09:05 비자림\n\n촬영 장비: Sony A7C, DJI Mini 4 Pro",
+  "hashtags": ["제주여행", "브이로그", "vlog", "jeju", "travel"],
+  "tags": ["제주도", "제주 여행", "제주 브이로그", "jeju vlog"],
+  "aiGenerated": false,
+  "madeForKids": false,
+  "youtubeFormat": "auto",
+  "aiDisclosureText": true,
+  "schedule": { "enabled": false, "datetime": "" },
+  "targets": { "youtube": true, "x": true, "instagram": true, "tiktok": true, "threads": true },
+  "overrides": {
+    "x": { "mode": "auto" },
+    "threads": { "mode": "custom", "customText": "제주 동쪽 해안 3박 4일 다녀왔어요 🌊 영상은 유튜브에! #제주여행" }
+  },
+  "files": {
+    "video": "jeju_ep3.mp4",
+    "covers": { "16:9": "thumb_16x9.jpg", "9:16": "cover_9x16.jpg", "4:5": "cover_4x5.jpg" }
+  }
+}
