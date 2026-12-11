@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><title>YouTube Studio mock</title></head><body>
+<button id="avatar-btn">me</button>
+<ytcp-uploads-dialog style="display:block">
+  <ytcp-uploads-file-picker style="display:block"><input type="file" name="Filedata" /></ytcp-uploads-file-picker>
+  <div id="details"></div>
+  <button id="next-button" onclick="window.__published = true">Next</button>
+</ytcp-uploads-dialog>
+<script>
+  const D = document.getElementById('details');
+  document.querySelector('input[name=Filedata]').addEventListener('change', (e) => {
+    const f = e.target.files[0];
+    window.__videoName = f.name; window.__videoSize = f.size;
+    setTimeout(() => {
+      D.innerHTML = `
+        <div id="title-textarea"><div id="textbox" contenteditable="true">${f.name.replace(/\.\w+$/, '')}</div></div>
+        <div id="description-textarea"><div id="textbox" contenteditable="true"></div></div>
+        <ytcp-thumbnails-compact-editor-uploader style="display:block"><input type="file" id="file-loader" accept="image/*"></ytcp-thumbnails-compact-editor-uploader>
+        <ytcp-button id="toggle-button" style="display:inline-block;padding:4px">Show more</ytcp-button>
+        <div id="more" hidden>
+          <div id="tags-container"><input id="text-input" aria-label="Tags"><div id="chips"></div></div>
+          <tp-yt-paper-radio-button name="VIDEO_HAS_ALTERED_CONTENT_YES" aria-checked="false" style="display:inline-block">Yes</tp-yt-paper-radio-button>
+        </div>
+        <tp-yt-paper-radio-button name="VIDEO_MADE_FOR_KIDS_NOT_MFK" aria-checked="false" style="display:inline-block">Not for kids</tp-yt-paper-radio-button>`;
+      document.getElementById('toggle-button').onclick = () => { document.getElementById('more').hidden = false; };
+      document.querySelectorAll('tp-yt-paper-radio-button').forEach((r) => (r.onclick = () => r.setAttribute('aria-checked', 'true')));
+      const ti = document.getElementById('text-input');
+      ti.addEventListener('input', () => {
+        const parts = ti.value.split(',');
+        if (parts.length > 1) {
+          for (const p of parts.slice(0, -1)) if (p.trim()) { const c = document.createElement('ytcp-chip'); c.textContent = p.trim(); document.getElementById('chips').append(c); }
+          ti.value = parts[parts.length - 1];
+        }
+      });
+      document.getElementById('file-loader').addEventListener('change', (ev) => { window.__thumb = ev.target.files[0].name + ':' + ev.target.files[0].size; });
+    }, 300);
+  });
+</script>
+</body></html>
