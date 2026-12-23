@@ -2,6 +2,7 @@
   "name": "content-publisher",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Content Publisher — one-click multi-platform pre-filler (YouTube, X, Instagram, TikTok, Threads). Fills everything, you press Publish.",
   "type": "module",
   "scripts": {
